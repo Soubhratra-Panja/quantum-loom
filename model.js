@@ -43,6 +43,22 @@ const Quantum = (() => {
     return (1 + Math.cos(passes * phase + reference)) / 2;
   }
 
+  function directionScan(phase, passes) {
+    const samples = Array.from({ length: 361 }, (_, i) => {
+      const degrees = i - 180;
+      const offset = degrees * TAU / 360;
+      return {
+        degrees,
+        forward: probability(phase, offset, passes),
+        reverse: probability(-phase, offset, passes),
+      };
+    });
+    // Forward minus reverse is -sin(nγ) sin(δ). Prefer a brighter forward port.
+    const contrast = Math.sin(passes * phase);
+    const best = Math.abs(contrast) < 1e-12 ? null : -Math.sign(contrast) * 90;
+    return { samples, best };
+  }
+
   // Stereographic projection from the real |1> axis, outside our editable patch.
   function project([a, b, c, d]) {
     return [a / (1 - c), b / (1 - c), d / (1 - c)];
@@ -104,7 +120,7 @@ const Quantum = (() => {
     });
   }
 
-  return { TAU, LIMIT, wrap, state, rotate, bloch, transport, probability, project,
+  return { TAU, LIMIT, wrap, state, rotate, bloch, transport, probability, directionScan, project,
     resample, preset, names: Object.keys(shapes), analyze, twin };
 })();
 

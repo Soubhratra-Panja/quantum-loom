@@ -3,6 +3,29 @@ const assert = require('node:assert/strict');
 const Q = require('./model.js');
 const Weave = require('./weave.js');
 
+test('the scan matches both traversal directions at all 361 reference angles', () => {
+  const points = Q.preset('Bloom');
+  const forward = Q.analyze(points);
+  const reverse = Q.analyze(points.reverse());
+  const { samples, best } = Q.directionScan(forward.phase, 3);
+  assert.equal(samples.length, 361);
+  const peak = samples[best + 180];
+  for (const sample of samples) {
+    const ref = sample.degrees * Math.PI / 180;
+    close(sample.forward, Q.probability(forward.phase, ref, 3));
+    close(sample.reverse, Q.probability(reverse.phase, ref, 3));
+    assert.ok(peak.forward - peak.reverse >= Math.abs(sample.forward - sample.reverse) - 1e-12);
+  }
+});
+
+test('whole and half turns make the directions indistinguishable', () => {
+  for (const [phase, passes] of [[0, 1], [Math.PI / 2, 2], [-Math.PI / 3, 6]]) {
+    const { samples, best } = Q.directionScan(phase, passes);
+    assert.equal(best, null);
+    for (const point of samples) close(point.forward, point.reverse);
+  }
+});
+
 function close(actual, expected, tolerance = 1e-10) {
   assert.ok(Math.abs(actual - expected) <= tolerance, actual + ' differs from ' + expected);
 }

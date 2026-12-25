@@ -71,6 +71,25 @@
         <input type="range" min="-180" max="180" step="1" value="45" id="reference">
       </div>
     </aside>
+    <section class="scan" aria-labelledby="scan-title">
+      <div class="scan-head">
+        <div>
+          <h2 id="scan-title">Direction scan</h2>
+          <p class="caption">Choose an angle on the graph to compare the chances of reaching port A.</p>
+        </div>
+        <button id="contrast">Maximize difference</button>
+      </div>
+      <div class="scan-readings">
+        <span>Forward <output id="forward"></output></span>
+        <span>Reversed <output id="reversed"></output></span>
+        <span id="gap"></span>
+      </div>
+      <canvas id="scan" tabindex="0" role="slider" aria-label="Reference phase in degrees"
+              aria-valuemin="-180" aria-valuemax="180" aria-valuenow="45"></canvas>
+      <div class="scan-axis caption" aria-hidden="true">
+        <span>−180°</span><span>−90°</span><span>0°</span><span>90°</span><span>180°</span>
+      </div>
+    </section>
   </main>
   <dialog id="guide" aria-labelledby="guide-title">
     <form method="dialog"><button aria-label="Close guide">×</button></form>
@@ -89,6 +108,9 @@
       the chance of port A is (1 + cos(nγ + δ)) / 2. Port B receives the rest.</p>
     <p>Brightness along a ring scans extra reference offsets through a full turn.
       Color marks progress around the path. The numerical readout uses your selected offset.</p>
+    <p>Direction scan compares port A for both traversal directions. The solid line follows
+      your path. The dashed line shows its reverse. Choose an angle by dragging on the graph
+      or using the arrow keys. When the traces coincide, no reference angle can separate them.</p>
     <h3>Try an experiment</h3>
     <p>Choose Bloom, then Phase twin. The new path gives the same detector probabilities.
       Restore the original and press Reverse to flip the phase. At a zero reference offset,

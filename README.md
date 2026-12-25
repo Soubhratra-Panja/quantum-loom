@@ -18,6 +18,8 @@ Leave the reference at 45° and the pass count at 1. Try this sequence.
 
 Set the reference to zero and try reversing again. The sign still flips, but the two probabilities now agree because cosine is even.
 
+**Direction scan** plots both paths at all 361 integer reference angles from −180° to 180°. Drag across the chart or use the arrow keys to tune the experiment. **Maximize difference** selects the angle where the forward path has its largest advantage at port A. When the total phase is a multiple of 180°, the two traces agree for every reference setting.
+
 Drag the weave to rotate it, or focus it and use the arrow keys. Draw directly on the disk to replace the path. **Save PNG** renders the current view at 2400 × 1800 pixels.
 
 ## What the drawing means
