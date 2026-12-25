@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Draw a qubit path, weave its Hopf fibers in 3D, and find a second path with the same geometric phase.">
+  <title>Quantum Loom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h1>Quantum Loom</h1>
+    </div>
+    <nav aria-label="Studio">
+      <button class="plain" id="help">How it works</button>
+      <button class="primary" id="save"><span aria-hidden="true">↓</span> Save PNG</button>
+    </nav>
+  </header>
+  <main>
+    <section class="visual" aria-label="Qubit visualization">
+      <div class="stage">
+        <div class="stage-head">
+          <div class="caption"><span class="key"></span> Hopf fibers</div>
+          <div class="camera">
+            <button id="spin" aria-pressed="false">Spin</button>
+            <button id="home">Reset view</button>
+          </div>
+        </div>
+        <canvas id="weave" role="img" tabindex="0" aria-describedby="view-tip"
+                aria-label="Projected Hopf fibers for the selected qubit path"></canvas>
+        <div class="stage-foot">
+          <span class="legend">Transported state</span>
+          <span id="view-tip">Drag to rotate <span class="keys">or use arrow keys</span></span>
+        </div>
+      </div>
+      <div class="measurements">
+        <div>
+          <h2>Geometric phase</h2>
+          <output id="phase"></output>
+          <div class="caption" id="single"></div>
+        </div>
+        <div class="detectors">
+          <div class="port-labels">
+            <span>Port A <output id="a"></output></span>
+            <span>Port B <output id="b"></output></span>
+          </div>
+          <div class="bar" aria-hidden="true"><div id="a-fill"></div></div>
+          <div class="caption">Predicted detection probabilities</div>
+        </div>
+      </div>
+    </section>
+    <aside aria-label="Path controls">
+      <div class="path-header">
+        <h2>Qubit path</h2>
+        <select id="preset" aria-label="Path preset"></select>
+      </div>
+      <div class="editor">
+        <canvas id="disk" width="640" height="640" aria-label="Draw a loop on this amplitude disk"></canvas>
+      </div>
+      <p class="hint" id="hint" role="status">Draw a loop inside the disk. Release to close it.</p>
+      <div class="buttons">
+        <button id="reverse">Reverse</button>
+        <button id="twin">Phase twin</button>
+      </div>
+      <div class="sliders">
+        <label for="passes">Loop passes <output id="count" for="passes">1</output></label>
+        <input type="range" min="1" max="8" step="1" value="1" id="passes">
+        <label for="reference">Reference phase <output id="angle" for="reference">45°</output></label>
+        <input type="range" min="-180" max="180" step="1" value="45" id="reference">
+      </div>
+    </aside>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog"><button aria-label="Close guide">×</button></form>
+    <h2 id="guide-title">How the loom works</h2>
+    <h3>Draw a state path</h3>
+    <p>The disk holds the complex amplitude <i>b</i> of a qubit. Its center is |0⟩.
+      Each point gives the normalized state (√(1 − |b|²), b). The rim here is |b| = 0.83.
+      Choose a preset or draw a new loop.</p>
+    <h3>Follow the white thread</h3>
+    <p>Multiplying a state by a global phase leaves its Bloch vector unchanged.
+      Each colored ring shows these equivalent states, projected from four real dimensions to three.
+      The white thread follows the loop with the smallest local phase change at every step.</p>
+    <h3>Read the interference</h3>
+    <p>The returning state can have a different phase γ. An ideal balanced interferometer compares
+      it with a reference, assuming dynamical phase is canceled. With n passes and reference offset δ,
+      the chance of port A is (1 + cos(nγ + δ)) / 2. Port B receives the rest.</p>
+    <p>Brightness along a ring scans extra reference offsets through a full turn.
+      Color marks progress around the path. The numerical readout uses your selected offset.</p>
+    <h3>Try an experiment</h3>
+    <p>Choose Bloom, then Phase twin. The new path gives the same detector probabilities.
+      Restore the original and press Reverse to flip the phase. At a zero reference offset,
+      both directions have identical probabilities.</p>
+  </dialog>
+  <noscript>This interactive simulation needs JavaScript enabled.</noscript>
+  <script src="model.js"></script>
+  <script src="weave.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>
