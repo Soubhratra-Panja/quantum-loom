@@ -1,8 +1,10 @@
 # Quantum Loom
 
+[**Explore the interactive loom →**](https://soubhratra-panja.github.io/quantum-loom/)
+
 Draw a closed path for a qubit. Watch a surface of linked rings form around a white thread. Then press **Phase twin** to find a second path that produces the same interference pattern.
 
-![A white transported state crossing a three-lobed weave of turquoise, violet and amber Hopf fibers](preview.png)
+[![A white transported state crossing a three-lobed weave of turquoise, violet and amber Hopf fibers](preview.png)](https://soubhratra-panja.github.io/quantum-loom/)
 
 ## Try it
 
